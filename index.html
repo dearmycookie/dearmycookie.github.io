@@ -2,10 +2,106 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <title>내 첫 페이지</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>우리 아이 영상</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 16px;
+      font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #fdf8f3; color: #333;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1 { text-align: center; margin: 8px 0 4px; }
+    .sub { text-align: center; color: #888; margin-bottom: 28px; }
+    .grid {
+      display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    .card {
+      background: #fff; border-radius: 12px; overflow: hidden;
+      text-decoration: none; color: inherit;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      transition: transform .15s;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    .info { padding: 12px 14px; }
+    .title { font-weight: 600; margin-bottom: 4px; }
+    .date { font-size: 13px; color: #999; }
+    #gate { max-width: 320px; margin: 20vh auto; text-align: center; }
+    #gate input, #gate button {
+      width: 100%; padding: 12px; margin-top: 10px;
+      font-size: 16px; border-radius: 8px; border: 1px solid #ccc;
+    }
+    #gate button { background: #4a8f4a; color: #fff; border: none; cursor: pointer; }
+    #err { color: #d33; font-size: 14px; min-height: 20px; margin-top: 8px; }
+    #content { display: none; }
+  </style>
 </head>
 <body>
-  <h1>안녕하세요!</h1>
-  <p>GitHub Pages 호스팅 성공 🎉</p>
+
+  <!-- 비밀번호 화면 -->
+  <div id="gate">
+    <h2>👨‍👩‍👧 가족 전용 페이지</h2>
+    <input type="password" id="pw" placeholder="비밀번호" autofocus>
+    <button onclick="unlock()">입장</button>
+    <div id="err"></div>
+  </div>
+
+  <!-- 영상 목록 -->
+  <div id="content" class="wrap">
+    <h1>👶 우리 아이 영상</h1>
+    <p class="sub">가족에게만 공유하는 페이지예요. 링크를 외부에 공유하지 말아 주세요.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    // ===== 여기만 수정하세요 =====
+    const PASSWORD = "family1234";   // 원하는 비밀번호로 변경
+
+    // id: 유튜브 주소 watch?v= 뒤의 11자리 (youtu.be/ 뒤의 값도 동일)
+    // 최신 영상이 위로 오게 추가하세요
+    const videos = [
+      { id: "XXXXXXXXXXX", title: "첫 걸음마", date: "2026-12-01" },
+      { id: "YYYYYYYYYYY", title: "100일 기념", date: "2026-11-15" },
+    ];
+    // ============================
+
+    function render() {
+      const grid = document.getElementById("grid");
+      grid.innerHTML = videos.map(v => `
+        <a class="card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer">
+          <img src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg" alt="${v.title}" loading="lazy">
+          <div class="info">
+            <div class="title">${v.title}</div>
+            <div class="date">${v.date}</div>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    function unlock() {
+      if (document.getElementById("pw").value === PASSWORD) {
+        try { localStorage.setItem("unlocked", "1"); } catch (e) {}
+        show();
+      } else {
+        document.getElementById("err").textContent = "비밀번호가 맞지 않아요.";
+      }
+    }
+
+    function show() {
+      document.getElementById("gate").style.display = "none";
+      document.getElementById("content").style.display = "block";
+      render();
+    }
+
+    document.getElementById("pw").addEventListener("keydown", e => {
+      if (e.key === "Enter") unlock();
+    });
+
+    try { if (localStorage.getItem("unlocked") === "1") show(); } catch (e) {}
+  </script>
 </body>
 </html>

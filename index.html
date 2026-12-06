@@ -85,7 +85,6 @@
 
     function unlock() {
       if (document.getElementById("pw").value === PASSWORD) {
-        try { localStorage.setItem("unlocked", "1"); } catch (e) {}
         show();
       } else {
         document.getElementById("err").textContent = "비밀번호가 맞지 않아요.";
@@ -101,8 +100,6 @@
     document.getElementById("pw").addEventListener("keydown", e => {
       if (e.key === "Enter") unlock();
     });
-
-    try { if (localStorage.getItem("unlocked") === "1") show(); } catch (e) {}
   </script>
 </body>
 </html>
